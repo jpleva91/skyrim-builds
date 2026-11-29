@@ -14,12 +14,13 @@ import {
 } from '@/lib/engine'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import { InsightsCard } from './Insights'
 import { PerkTree } from './PerkTree'
 
 const GROUP_TEXT = { warrior: 'text-warrior', mage: 'text-mage', thief: 'text-thief' } as const
 const GROUP_BG = { warrior: 'bg-warrior', mage: 'bg-mage', thief: 'bg-thief' } as const
 
-export function PerksTab() {
+export function PerksTab({ onAdvisor }: { onAdvisor?: () => void }) {
   const { build, update } = useStore()
   const [skillId, setSkillId] = useState<SkillId>(() => {
     const first = Object.keys(build.perks)[0]
@@ -73,6 +74,7 @@ export function PerksTab() {
           </CardContent>
         </Card>
         <Legend group={skill.group} />
+        <InsightsCard limit={3} onMore={onAdvisor} />
       </div>
     </div>
   )

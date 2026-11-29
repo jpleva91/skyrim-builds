@@ -98,7 +98,7 @@ export const PRESETS: Preset[] = [
     focus: ['oneHanded', 'destruction', 'lightArmor', 'alteration', 'restoration'], attributes: { health: 2, magicka: 2, stamina: 1 },
     perks: {
       oneHanded: { armsman: 5, stance: 1, savage: 1, critCharge: 1, bladesman: 2, paralyzing: 1 },
-      destruction: { novice: 1, apprentice: 1, adept: 1, flames: 2, dual: 1, impact: 1 },
+      destruction: { novice: 1, apprentice: 1, adept: 1, flames: 2, intenseFlames: 1 },
       alteration: { novice: 1, apprentice: 1, magicResist: 3 },
       lightArmor: { agile: 5, customFit: 1, unhindered: 1, windWalker: 1 },
       restoration: { novice: 1, regeneration: 1, respite: 1, recovery: 1 },

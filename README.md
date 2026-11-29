@@ -5,6 +5,16 @@ simulator, named saved builds, 12 premade builds and 9 quest orders.
 
 Live: https://jpleva91.github.io/skyrim-builds/
 
+## Advisor
+
+- **What this build is**: names the archetype from the perks you have taken (Nightblade, Bound Archer, Paladin…), shows the
+  Warrior / Mage / Thief split, and tracks how far a build has drifted from the premade it started as.
+- **Suggestions**: perks that cannot work together (Mage Armor with armor perks, Block while dual wielding), synergies
+  (Bound Bow with Archery, Quiet Casting with Sneak) and ranks your skill level already unlocks, each with a one-tap fix.
+- **Optimizer**: pick a damage source, defense, extras and a level. Bonuses multiply, so each perk is scored by the log of
+  its multiplier; an exact search per tree plus a knapsack across the 18 trees returns the best perk set for that model.
+  Flat bonuses are exact, situational effects (stagger, detection, spell cost) are estimates in `src/lib/optimizer.ts`.
+
 ## Stack
 
 TypeScript · React · Vite · Tailwind v4 · shadcn/ui (new-york) · Supabase Auth · GitHub Pages

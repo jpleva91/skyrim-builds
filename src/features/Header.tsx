@@ -15,6 +15,7 @@ import { computeStats, setRace, TOTAL_PERKS } from '@/lib/engine'
 import { useStore } from '@/lib/store'
 import { PROVIDER_LABEL, PROVIDERS } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
+import { ArchetypeBadge } from './Insights'
 import { copyShareLink } from './share-link'
 
 function Logo() {
@@ -182,7 +183,8 @@ export function BuildBar() {
               {RACES.map((r) => <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>)}
             </SelectContent>
           </Select>
-          {build.description && <p className="text-muted-foreground line-clamp-1 max-w-xl text-sm">{build.description}</p>}
+          <ArchetypeBadge />
+          {build.description && <p className="text-muted-foreground line-clamp-1 w-full max-w-xl text-sm">{build.description}</p>}
         </div>
       </div>
 

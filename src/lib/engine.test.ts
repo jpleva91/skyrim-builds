@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { PRESET_BUILDS, PRESETS, presetPerkCount } from '@/data/presets'
 import { QUEST_BY_ID, ROUTES } from '@/data/quests'
 import { PERK_BY_ID, SKILLS } from '@/data/skills'
+import { analyze } from './analysis'
+import { applyPlan, optimize, type Goal } from './optimizer'
 import {
   addPerkRank, computeStats, levelFromXp, makeLegendary, newBuild, parseBuild, perksUsed, removePerkRank,
   setSkill, startingSkills, TOTAL_PERKS, xpForLevel,
@@ -103,5 +105,86 @@ describe('presets and routes', () => {
   })
   it('routes only reference real quests', () => {
     for (const r of ROUTES) for (const s of r.steps) if (!s.startsWith('!')) expect(QUEST_BY_ID[s], `${r.id}: ${s}`).toBeDefined()
+  })
+})
+
+describe('analysis', () => {
+  const perks = (b: ReturnType<typeof newBuild>, ...ids: string[]) => ids.reduce((acc, id) => addPerkRank(acc, id), b)
+
+  it('names every premade build sensibly and finds no conflicts in them', () => {
+    const titles = PRESET_BUILDS.map((b) => analyze(b).title)
+    expect(titles).toEqual([
+      'Stealth Archer', 'Sword & Board', 'Berserker', 'Destruction Mage', 'Necromancer', 'Nightblade',
+      'Spellsword', 'Dual Wielder', 'Crafter', 'Thief', 'Paladin', 'Brawler',
+    ])
+    for (const b of PRESET_BUILDS) expect(analyze(b).suggestions.filter((s) => s.kind === 'conflict'), b.name).toEqual([])
+  })
+
+  it('follows a conjurer drifting into illusion, sneak and a bound bow', () => {
+    const necro = { ...PRESET_BUILDS[4], id: 'x' }
+    expect(analyze(necro).kind).toBe('Pure Mage')
+    // Illusion + sneak arrive: the build is now a Nightblade hybrid, and the drift is reported.
+    let b = perks(necro, 'illusion.rage', 'sneak.silence', 'sneak.backstab', 'destruction.flames')
+    let a = analyze(b)
+    expect(a.title).toBe('Nightblade')
+    expect(a.kind).toBe('Mage with a thief streak')
+    expect(a.drift?.from).toBe('Necromancer')
+    expect(a.drift?.changes.find((c) => c.id === 'sneak')?.delta).toBe(6)
+    // Picks up a bow while relying on Mage Armor → the planner proposes the Bound Bow.
+    b = perks(b, 'archery.overdraw')
+    a = analyze(b)
+    const bound = a.suggestions.find((s) => s.id === 'mystic-binding')
+    expect(bound?.action).toBeDefined()
+    b = bound!.action!.apply(b)
+    a = analyze(b)
+    expect(a.title).toBe('Nightblade')
+    expect(analyze(perks(newBuild('breton'), 'conjuration.mysticBinding', 'archery.quickShot')).title).toBe('Bound Archer')
+    expect(a.suggestions.map((s) => s.id)).toEqual(expect.arrayContaining(['deadly-aim', 'soul-stealer']))
+    expect(a.suggestions.find((s) => s.id === 'mystic-binding')).toBeUndefined()
+  })
+
+  it('flags perks that cannot work together and offers the refund', () => {
+    let b = perks(newBuild('nord'), 'alteration.mageArmor', 'lightArmor.customFit', 'oneHanded.dualFlurry', 'block.deflect', 'oneHanded.bladesman', 'oneHanded.boneBreaker')
+    const ids = analyze(b).suggestions.filter((s) => s.kind === 'conflict').map((s) => s.id)
+    expect(ids).toEqual(expect.arrayContaining(['magearmor-lightArmor', 'dual-block', 'split-oneHanded']))
+    b = analyze(b).suggestions.find((s) => s.id === 'magearmor-lightArmor')!.action!.apply(b)
+    expect(perksUsed(b, 'lightArmor')).toBe(0)
+    expect(analyze(newBuild('nord')).title).toBe('Blank slate')
+  })
+})
+
+describe('optimizer', () => {
+  const goal: Goal = { source: 'boundBow', defense: 'mageArmor', stealth: true, illusion: true, shield: false, healing: false, crafting: false, priority: 'balanced', level: 40 }
+
+  it('returns a legal build within budget that the analyzer recognises', () => {
+    const plan = optimize(goal)
+    expect(plan.used).toBeLessThanOrEqual(39)
+    const b = applyPlan(newBuild('breton'), plan)
+    expect(b.perks).toEqual(plan.perks) // nothing was added or dropped: every prerequisite was already in the plan
+    expect(computeStats(b).perksLeft).toBeGreaterThanOrEqual(0)
+    expect(plan.perks['conjuration.mysticBinding']).toBe(1)
+    expect(plan.perks['archery.overdraw']).toBe(5)
+    expect(plan.perks['sneak.deadlyAim']).toBe(1)
+    expect(analyze(b).suggestions.filter((s) => s.kind === 'conflict')).toEqual([])
+    expect(Object.keys(plan.perks).some((id) => id.startsWith('heavyArmor') || id.startsWith('lightArmor'))).toBe(false)
+  })
+
+  it('never does worse with a bigger budget, and never beats brute force on a small one', () => {
+    let last = 0
+    for (const level of [2, 5, 10, 20, 40, 81]) {
+      const p = optimize({ ...goal, level })
+      const score = Math.log(p.offense) + Math.log(p.defense)
+      expect(score).toBeGreaterThanOrEqual(last - 1e-9)
+      last = score
+    }
+    // With 3 points and offense only, the best possible is Overdraw 1 + Novice Conjuration + Mystic Binding (×1.2 × 1.33).
+    const tiny = optimize({ ...goal, stealth: false, illusion: false, priority: 'offense', level: 4 })
+    expect(tiny.offense).toBeCloseTo(1.2 * (24 / 18), 5)
+  })
+
+  it('runs fast enough to recompute on every change', () => {
+    const t = performance.now()
+    optimize({ source: 'dualWield', defense: 'heavy', stealth: true, illusion: true, shield: false, healing: true, crafting: true, priority: 'balanced', level: 81 })
+    expect(performance.now() - t).toBeLessThan(1500)
   })
 })
