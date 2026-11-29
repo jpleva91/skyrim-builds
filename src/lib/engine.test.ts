@@ -101,6 +101,7 @@ describe('presets and routes', () => {
       expect(s.attributesUsed, p.id).toBe(s.attributePoints)
       expect(parseBuild(JSON.parse(JSON.stringify(b)))?.perks).toEqual(b.perks)
       expect(b.quests.length).toBeGreaterThan(5)
+      expect(b.quests.filter((q) => q.done)).toHaveLength(p.questsDone ?? 0)
     })
   })
   it('routes only reference real quests', () => {
@@ -115,7 +116,7 @@ describe('analysis', () => {
     const titles = PRESET_BUILDS.map((b) => analyze(b).title)
     expect(titles).toEqual([
       'Stealth Archer', 'Sword & Board', 'Berserker', 'Destruction Mage', 'Necromancer', 'Nightblade',
-      'Spellsword', 'Dual Wielder', 'Crafter', 'Thief', 'Paladin', 'Brawler', 'Nightblade',
+      'Spellsword', 'Dual Wielder', 'Crafter', 'Thief', 'Paladin', 'Brawler', 'Nightblade', 'Nightblade',
     ])
     for (const b of PRESET_BUILDS) expect(analyze(b).suggestions.filter((s) => s.kind === 'conflict'), b.name).toEqual([])
   })

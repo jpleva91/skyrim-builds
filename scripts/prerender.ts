@@ -121,6 +121,7 @@ ${skills.map((k) => `
       ? `<li><strong>${esc(quest.name)}</strong> <small>(${esc(quest.line)}, ${esc(quest.where)}${quest.minLevel ? `, level ${quest.minLevel}+` : ''}) — ${esc(quest.why)}</small></li>`
       : `<li>${esc(q.label ?? '')}</li>`
   }).join('')}</ol>
+${preset.notes ? `<h2>Tips for playing it</h2>${preset.notes.map((n) => `<h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>`).join('')}` : ''}
 <a class="cta" href="${BASE}?build=${preset.id}">Tweak this build in the planner</a>
 <h2>More Skyrim builds</h2>
 <ul class="grid">${PRESETS.filter((o) => o.id !== preset.id).map((o) => `<li><a href="${BASE}builds/${o.id}/">${esc(o.name)}<small>${esc(o.tagline)}</small></a></li>`).join('')}</ul>`

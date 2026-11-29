@@ -162,6 +162,16 @@ export const ROUTES: QuestRoute[] = [
     id: 'puppeteer-path', name: "The Puppeteer's Path", summary: 'Thieves, assassins and the College for spells, collecting every useful staff on the way.',
     steps: ['unbound', 'guardian-stones', 'before-the-storm', 'bleak-falls-barrow', 'dragon-rising', '!Carriage to Riften; sell potions as you go', 'chance-arrangement', 'loud-and-clear', 'book-of-love', 'innocence-lost', 'with-friends-like-these', 'sanctuary', '!Take the Shrouded Hand Wraps (clothing, doubles dagger sneak attacks)', 'first-lessons', '!Buy Bound Bow, Muffle, Frenzy and the flesh spells at the College', 'under-saarthal', 'mind-of-madness', 'black-star', 'night-to-remember', 'waking-nightmare', 'lord-stone', 'pieces-of-the-past', 'staff-of-magnus', 'eye-of-magnus', 'hail-sithis'],
   },
+  {
+    id: 'thrall-puppeteer-path', name: "The Thrall Puppeteer's Road", summary: 'Picks up after the College and The Black Star: thieves and assassins to train stealth, the main quest to Dragonrend, Solstheim for the respec, then Dawnguard.',
+    steps: ['first-lessons', 'under-saarthal', 'staff-of-magnus', 'eye-of-magnus', '!Dreams of the Dead: claim the Staff of Worms (Gallows Hall)', 'black-star', '!Raise a Dremora inside the Star before leaving (hard save first)',
+      '!Buy Bound Bow from Phinis; take Mystic Binding, then Soul Stealer', '!Enchant Fortify Archery on gloves, ring and necklace',
+      'chance-arrangement', 'loud-and-clear', 'book-of-love', 'innocence-lost', 'with-friends-like-these', 'sanctuary', '!Take the Shrouded Hand Wraps (clothing, doubles dagger sneak attacks)', 'speaking-with-silence', 'trinity-restored', 'cure-for-madness', 'hail-sithis', 'darkness-returns',
+      'night-to-remember', 'mind-of-madness', 'pieces-of-the-past',
+      'way-of-the-voice', 'horn-of-jurgen', 'blade-in-the-dark', 'diplomatic-immunity', 'cornered-rat', 'alduins-wall', 'throat-of-the-world', 'elder-knowledge', 'alduins-bane',
+      'dragonborn', 'temple-of-miraak', 'fate-of-the-skaal', 'gardener-of-men', 'summit-of-apocrypha', '!Reread Waking Dreams: refund Two-Handed for one dragon soul',
+      '!Reach Illusion 90 and take Master of the Mind', 'dawnguard', 'awakening', 'bloodline', 'touching-the-sky', 'kindred-judgment', 'the-fallen', 'dragonslayer'],
+  },
 ]
 
 export const ROUTE_BY_ID: Record<string, QuestRoute> = Object.fromEntries(ROUTES.map((r) => [r.id, r]))

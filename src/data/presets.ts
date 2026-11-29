@@ -22,6 +22,10 @@ export interface Preset {
   gear: string
   /** Optional levelling plan, shown on the build's guide page. */
   stages?: { name: string; levels: string; plan: string }[]
+  /** Extra advice shown on the guide page. */
+  notes?: { title: string; body: string }[]
+  /** How many leading quest-order steps start ticked (for a build that picks up mid-playthrough). */
+  questsDone?: number
 }
 
 export const PRESETS: Preset[] = [
@@ -187,6 +191,38 @@ export const PRESETS: Preset[] = [
       { name: 'Assassin', levels: '35+', plan: "Assassin's Blade and all five ranks of Armsman for dagger kills (skip the sword, axe and mace perks: none apply to daggers), Master of the Mind so Illusion works on undead and automatons, then finish Alchemist and take Green Thumb so every potion and poison hits harder. No Pickpocket or Lockpicking perks needed; a backpack or the Steed Stone covers carry weight." },
     ],
   },
+  {
+    id: 'thrall-puppeteer', name: 'Thrall Puppeteer', tagline: 'A permanent Dremora in front, a Bound Bow in the dark.', archetype: 'hybrid', race: 'breton',
+    description: 'The Puppeteer grown up on a mid-game mage: a Dremora thrall raised with the Staff of Worms holds the line while you turn the room on itself with Illusion and finish it with a Bound Bow. Enchanting covers the magicka and the fragility; nothing here needs Smithing.',
+    focus: ['illusion', 'archery', 'sneak', 'enchanting', 'alteration', 'conjuration', 'alchemy'], attributes: { health: 2, magicka: 2, stamina: 1 },
+    perks: {
+      archery: { overdraw: 5, eagleEye: 1, powerShot: 1, quickShot: 1 },
+      sneak: { stealth: 1, backstab: 1, deadlyAim: 1, assassin: 1 },
+      illusion: { novice: 1, animage: 1, kindred: 1, quiet: 1, dual: 1, apprentice: 1, adept: 1, expert: 1, hypnotic: 1, terror: 1, rage: 1, masterMind: 1 },
+      conjuration: { novice: 1, mysticBinding: 1, soulStealer: 1, apprentice: 1, adept: 1 },
+      alteration: { novice: 1, apprentice: 1, mageArmor: 3, magicResist: 3 },
+      enchanting: { enchanter: 5, insightful: 1, corpus: 1, extraEffect: 1 },
+      alchemy: { alchemist: 2, physician: 1, benefactor: 1 },
+      oneHanded: { armsman: 5 },
+      destruction: { novice: 1, flames: 2 },
+    },
+    route: 'thrall-puppeteer-path', questsDone: 7,
+    gear: "Bound Bow, Archmage's Robes, Fortify Archery on gloves, ring and necklace, Staff of Worms, the Black Star, later a fire-enchanted dagger.",
+    stages: [
+      { name: 'Where it starts', levels: 'about 27', plan: 'College finished, Black Star and Staff of Worms in hand, a Dremora thrall raised, Enchanting and Alteration already high, Illusion 70. A few stray perks in Two-Handed and Destruction are fine for now.' },
+      { name: 'Online', levels: '27–34', plan: 'Buy Bound Bow from Phinis and take Mystic Binding, then Soul Stealer so every kill refills the Black Star. Enchant Fortify Archery on gloves, ring and necklace. Open fights from stealth while the thrall holds attention. Take Quiet Casting if it is missing.' },
+      { name: 'Sneak archer', levels: '34–45', plan: 'Archery and Sneak are the skills to train: Overdraw as each rank unlocks, then Stealth, Backstab and Deadly Aim at Sneak 40. The Thieves Guild and Dark Brotherhood are the practice ground, and Niruin and Delvin are the master trainers.' },
+      { name: 'Assassin', levels: '45+', plan: "Master of the Mind at Illusion 90 so undead and automatons can be controlled, then Assassin's Blade and all of Armsman for dagger kills. Finish Dragonborn to refund the old Two-Handed perks." },
+    ],
+    notes: [
+      { title: 'The Dremora thrall', body: 'The Staff of Worms (Gallows Hall, Anniversary Edition) casts Dead Thrall on targets up to level 40, with no Conjuration perks needed. Raising a Dremora inside Azura\u2019s Star before finishing The Black Star is reported to bring it out with you; it relies on a bug, so hard save first. If the thrall dies its body does not turn to ash, so raise it again.' },
+      { title: 'The thrall and stealth', body: 'Enemies that have spotted the thrall have not spotted you, so sneak attacks still land. It only attacks what is hostile to you, which matters on Thieves Guild city jobs: if you are caught, it will kill whoever turns on you. Save before break-ins, use Calm, or park the body somewhere safe such as the Arch-Mage\u2019s Quarters and raise it afterwards (test that the body stays before relying on it).' },
+      { title: 'Respec without restarting', body: 'After the final Dragonborn quest, rereading the Black Book Waking Dreams refunds one whole perk tree per dragon soul. Refund Two-Handed. Keep Augmented Flames in Destruction if you plan a fire-enchanted dagger, since it strengthens fire enchantments.' },
+      { title: 'Vampirism', body: 'A net gain here: Illusion spells are 25% stronger and you are harder to detect. Manage the two costs by feeding often to keep the sunlight penalty small and enchanting Resist Fire on a ring or necklace. Falion in Morthal can cure it.' },
+      { title: 'Magic resistance', body: 'Breton 25%, Magic Resistance perks 30% and The Book of Love 15% reach 70% before any enchantment; the cap is 85%.' },
+      { title: 'What to skip', body: 'Smithing (bound weapons cannot be tempered), Lockpicking perks (the minigame needs none) and Pickpocket (a backpack or the Steed Stone covers carry weight). Thieves Guild, Nightingale and Shrouded armor are light armor and switch Mage Armor off; the Shrouded Hand Wraps are clothing.' },
+    ],
+  },
 ]
 
 export function routeToSteps(routeId: string): QuestStep[] {
@@ -216,7 +252,7 @@ export function buildFromPreset(p: Preset): Build {
   const health = Math.round((points * p.attributes.health) / total)
   const magicka = Math.round((points * p.attributes.magicka) / total)
   b.attributes = { health, magicka, stamina: Math.max(0, points - health - magicka) }
-  b.quests = routeToSteps(p.route)
+  b.quests = routeToSteps(p.route).map((q, i) => (i < (p.questsDone ?? 0) ? { ...q, done: true } : q))
   b.updatedAt = 0
   return b
 }
