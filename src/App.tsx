@@ -1,6 +1,8 @@
 import { BookMarked, Compass, Map as MapIcon, Sparkles, TrendingUp } from 'lucide-react'
 import { useState } from 'react'
 
+import { PRESETS } from '@/data/presets'
+import { SKILLS } from '@/data/skills'
 import { Toaster } from '@/components/ui/sonner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { BuildBar, Header } from '@/features/Header'
@@ -11,6 +13,8 @@ import { OptimizerCard } from '@/features/Optimizer'
 import { PerksTab } from '@/features/PerksTab'
 import { QuestsTab } from '@/features/QuestsTab'
 import { StoreProvider, useStore } from '@/lib/store'
+
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-')
 
 function Shell() {
   const { build } = useStore()
@@ -41,8 +45,16 @@ function Shell() {
           <TabsContent value="builds"><BuildsTab onOpen={() => { setTab('perks'); window.scrollTo({ top: 0 }) }} /></TabsContent>
         </Tabs>
       </main>
-      <footer className="text-muted-foreground mx-auto max-w-7xl px-4 pb-8 text-xs">
-        Unofficial fan-made planner for The Elder Scrolls V: Skyrim Special Edition (vanilla perk trees). Not affiliated with Bethesda Softworks.
+      <footer className="text-muted-foreground mx-auto flex max-w-7xl flex-col gap-3 px-4 pb-8 text-xs">
+        <nav aria-label="Build guides" className="flex flex-wrap gap-x-3 gap-y-1">
+          <span className="text-foreground/80">Build guides:</span>
+          {PRESETS.map((p) => <a key={p.id} className="hover:text-foreground underline-offset-2 hover:underline" href={`${import.meta.env.BASE_URL}builds/${p.id}/`}>{p.name}</a>)}
+        </nav>
+        <nav aria-label="Perk trees" className="flex flex-wrap gap-x-3 gap-y-1">
+          <span className="text-foreground/80">Perk trees:</span>
+          {SKILLS.map((s) => <a key={s.id} className="hover:text-foreground underline-offset-2 hover:underline" href={`${import.meta.env.BASE_URL}skills/${slug(s.name)}/`}>{s.name}</a>)}
+        </nav>
+        <p>Unofficial fan-made planner for The Elder Scrolls V: Skyrim Special Edition (vanilla perk trees). Not affiliated with Bethesda Softworks.</p>
       </footer>
       <Toaster />
     </>

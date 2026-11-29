@@ -1,4 +1,4 @@
-import { Cloud, Copy, HardDrive, MoreVertical, Plus, Share2, Trash2 } from 'lucide-react'
+import { Copy, HardDrive, MoreVertical, Plus, Share2, Trash2 } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -29,7 +29,7 @@ function topSkills(b: Build, n = 3) {
 }
 
 export function BuildsTab({ onOpen }: { onOpen: () => void }) {
-  const { saved, build, load, startNew, remove, saveCopy, user, cloudEnabled } = useStore()
+  const { saved, build, load, startNew, remove, saveCopy } = useStore()
   const open = (b: Build) => {
     load(b)
     onOpen()
@@ -42,8 +42,7 @@ export function BuildsTab({ onOpen }: { onOpen: () => void }) {
           <div>
             <h2 className="font-display text-lg tracking-wide">Your builds</h2>
             <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
-              {user ? <Cloud className="size-3.5" /> : <HardDrive className="size-3.5" />}
-              {user ? 'Synced to your account.' : cloudEnabled ? 'Saved in this browser. Sign in to sync across devices.' : 'Saved in this browser.'}
+              <HardDrive className="size-3.5" /> Saved in this browser. Share links work for anyone.
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={() => { startNew(); onOpen() }}><Plus /> New build</Button>
@@ -124,9 +123,12 @@ export function BuildsTab({ onOpen }: { onOpen: () => void }) {
                     <dt>Gear</dt><dd className="text-foreground/90">{p.gear}</dd>
                   </dl>
                 </CardContent>
-                <CardFooter className="mt-auto">
-                  <Button size="sm" className="w-full" variant={build.preset === p.id && build.id === b.id ? 'secondary' : 'default'} onClick={() => open({ ...b })}>
+                <CardFooter className="mt-auto gap-2">
+                  <Button size="sm" className="flex-1" variant={build.preset === p.id && build.id === b.id ? 'secondary' : 'default'} onClick={() => open({ ...b })}>
                     Load build
+                  </Button>
+                  <Button size="sm" variant="ghost" asChild>
+                    <a href={`${import.meta.env.BASE_URL}builds/${p.id}/`}>Guide</a>
                   </Button>
                 </CardFooter>
               </Card>

@@ -23,6 +23,9 @@ const GROUP_BG = { warrior: 'bg-warrior', mage: 'bg-mage', thief: 'bg-thief' } a
 export function PerksTab({ onAdvisor }: { onAdvisor?: () => void }) {
   const { build, update } = useStore()
   const [skillId, setSkillId] = useState<SkillId>(() => {
+    // The static skill pages link here with ?skill=<id>.
+    const asked = new URLSearchParams(window.location.search).get('skill') as SkillId | null
+    if (asked && SKILL_BY_ID[asked]) return asked
     const first = Object.keys(build.perks)[0]
     return first ? PERK_BY_ID[first].skill : 'oneHanded'
   })

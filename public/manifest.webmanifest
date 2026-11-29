@@ -1,0 +1,10 @@
+{
+  "name": "Skyrim Build Planner",
+  "short_name": "Skyrim Builds",
+  "description": "Perk calculator, level simulator and quest orders for Skyrim.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0e131d",
+  "theme_color": "#0e131d",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

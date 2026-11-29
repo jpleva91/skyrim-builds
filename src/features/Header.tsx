@@ -1,11 +1,9 @@
-import { Check, ChevronDown, Cloud, CloudOff, Copy, FilePlus2, Loader2, LogOut, Save, Share2, UserRound } from 'lucide-react'
+import { Check, ChevronDown, Copy, FilePlus2, Save, Share2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input, Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
@@ -13,7 +11,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { RACES, type RaceId } from '@/data/races'
 import { computeStats, setRace, TOTAL_PERKS } from '@/lib/engine'
 import { useStore } from '@/lib/store'
-import { PROVIDER_LABEL, PROVIDERS } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { ArchetypeBadge } from './Insights'
 import { copyShareLink } from './share-link'
@@ -38,7 +35,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
         <Logo />
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="font-display truncate text-[15px] tracking-[0.14em] uppercase">Skyrim <span className="sm:hidden">Builds</span><span className="hidden sm:inline">Build Planner</span></div>
+          <h1 className="font-display truncate text-[15px] font-normal tracking-[0.14em] uppercase">Skyrim <span className="sm:hidden">Builds</span><span className="hidden sm:inline">Build Planner</span></h1>
           <div className="text-muted-foreground hidden text-[11px] sm:block">Perks, levels and quest orders</div>
         </div>
         <div className="flex items-center">
@@ -63,7 +60,6 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <Account />
       </div>
       <SaveDialog
         mode={dialog}
@@ -120,43 +116,6 @@ function SaveDialog({ mode, onClose, onSubmit }: { mode: null | 'save' | 'copy';
         </form>
       </DialogContent>
     </Dialog>
-  )
-}
-
-function Account() {
-  const { cloudEnabled, user, syncing, signIn, signOut } = useStore()
-  const label = (user?.user_metadata?.user_name ?? user?.user_metadata?.name ?? user?.email ?? 'Account') as string
-  const avatar = user?.user_metadata?.avatar_url as string | undefined
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button size="icon" variant="ghost" className="rounded-full" aria-label={user ? `Account: ${label}` : 'Sign in'}>
-          {syncing ? <Loader2 className="animate-spin" /> : avatar ? <img src={avatar} alt="" className="size-7 rounded-full" referrerPolicy="no-referrer" /> : <UserRound />}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        {user ? (
-          <>
-            <DropdownMenuLabel className="flex items-center gap-2"><Cloud className="size-3.5" /> Signed in as {label}</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={signOut}><LogOut /> Sign out</DropdownMenuItem>
-          </>
-        ) : cloudEnabled ? (
-          <>
-            <DropdownMenuLabel>Sign in to sync builds across devices</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {PROVIDERS.map((p) => (
-              <DropdownMenuItem key={p} onSelect={() => signIn(p)}>Continue with {PROVIDER_LABEL[p]}</DropdownMenuItem>
-            ))}
-          </>
-        ) : (
-          <div className="text-muted-foreground flex gap-2 p-2 text-xs">
-            <CloudOff className="mt-0.5 size-4 shrink-0" />
-            <span>Sign-in is not set up on this site yet. Builds are saved in this browser, and share links work without an account.</span>
-          </div>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
   )
 }
 
