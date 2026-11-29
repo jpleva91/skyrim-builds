@@ -178,14 +178,14 @@ export const PRESETS: Preset[] = [
       conjuration: { novice: 1, mysticBinding: 1, soulStealer: 1, apprentice: 1, adept: 1 },
       alteration: { novice: 1, apprentice: 1, mageArmor: 3, magicResist: 3 },
       alchemy: { alchemist: 3, physician: 1, benefactor: 1, poisoner: 1, concentrated: 1 },
-      pickpocket: { lightFingers: 1, nightThief: 1, cutpurse: 1, misdirection: 1, extraPockets: 1 },
-      oneHanded: { armsman: 3 },
+      pickpocket: { lightFingers: 1, nightThief: 1, extraPockets: 1 },
+      oneHanded: { armsman: 5 },
     },
     route: 'puppeteer-path', gear: 'Bound Bow, enchanted robes, Shrouded Hand Wraps, Sanguine Rose and the Wabbajack.',
     stages: [
       { name: 'Sneak archer', levels: '1–20', plan: 'Wear light armor with no perks in it. Overdraw, Eagle Eye, one point of Stealth, Backstab and Deadly Aim, then Illusion up to Quiet Casting. A few Alchemy perks; sell every potion.' },
       { name: 'Puppeteer', levels: '20–35', plan: 'Mystic Binding and Soul Stealer for the Bound Bow. Take Mage Armor and Magic Resistance, then drop the light armor for robes. Illusion up to Rage. Let staves handle the summons.' },
-      { name: 'Assassin', levels: '35+', plan: "Assassin's Blade and Armsman for dagger kills, Master of the Mind so Illusion works on undead and automatons, and a handful of Pickpocket perks." },
+      { name: 'Assassin', levels: '35+', plan: "Assassin's Blade and all five ranks of Armsman for dagger kills (skip the sword, axe and mace perks: none apply to daggers), Master of the Mind so Illusion works on undead and automatons, and Extra Pockets for carry weight. No Lockpicking perks needed." },
     ],
   },
 ]
