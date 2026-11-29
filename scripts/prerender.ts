@@ -108,7 +108,8 @@ PRESETS.forEach((preset, i) => {
 <dt>Main skills</dt><dd>${preset.focus.map((k) => `<a href="${BASE}skills/${slug(SKILL_BY_ID[k].name)}/">${SKILL_BY_ID[k].name}</a>`).join(', ')}</dd>
 <dt>Gear</dt><dd>${esc(preset.gear)}</dd>
 </dl>
-<h2>Perks</h2>
+${preset.stages ? `<h2>How to level it</h2><ol>${preset.stages.map((st) => `<li><strong>${esc(st.name)}</strong> <small>(levels ${esc(st.levels)})</small> — ${esc(st.plan)}</li>`).join('')}</ol>` : ''}
+<h2>Perks at full strength</h2>
 ${skills.map((k) => `
 <h3><a href="${BASE}skills/${slug(k.name)}/">${k.name}</a> <small>(${perksUsed(build, k.id)} perks, skill ${build.skills[k.id]})</small></h3>
 <ul>${k.perks.filter((p) => build.perks[p.id]).map((p) => `<li><strong>${esc(p.name)}</strong>${p.ranks.length > 1 ? ` ${build.perks[p.id]}/${p.ranks.length}` : ''} <small>— ${esc(p.desc)}</small></li>`).join('')}</ul>`).join('')}

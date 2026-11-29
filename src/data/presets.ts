@@ -20,6 +20,8 @@ export interface Preset {
   perks: Partial<Record<SkillId, Record<string, number>>>
   route: string
   gear: string
+  /** Optional levelling plan, shown on the build's guide page. */
+  stages?: { name: string; levels: string; plan: string }[]
 }
 
 export const PRESETS: Preset[] = [
@@ -164,6 +166,27 @@ export const PRESETS: Preset[] = [
       sneak: { stealth: 2, muffled: 1 },
     },
     route: 'crafting-track', gear: 'Daedric gauntlets, Gloves of the Pugilist to disenchant.',
+  },
+  {
+    id: 'puppeteer', name: 'Puppeteer', tagline: 'Pull the strings, then loose the arrow.', archetype: 'hybrid', race: 'dunmer',
+    description: 'An unarmored illusionist thief: Frenzy and Fear set the room against itself, a Bound Bow finishes it from the dark, and staves do the summoning so the perks can go elsewhere. Alchemy pays for everything.',
+    focus: ['illusion', 'archery', 'sneak', 'alteration', 'alchemy', 'conjuration'], attributes: { health: 2, magicka: 2, stamina: 1 },
+    perks: {
+      archery: { overdraw: 5, eagleEye: 1, powerShot: 1, quickShot: 1 },
+      sneak: { stealth: 1, backstab: 1, deadlyAim: 1, assassin: 1 },
+      illusion: { novice: 1, animage: 1, kindred: 1, quiet: 1, dual: 1, apprentice: 1, adept: 1, expert: 1, hypnotic: 1, terror: 1, rage: 1, masterMind: 1 },
+      conjuration: { novice: 1, mysticBinding: 1, soulStealer: 1, apprentice: 1, adept: 1 },
+      alteration: { novice: 1, apprentice: 1, mageArmor: 3, magicResist: 3 },
+      alchemy: { alchemist: 3, physician: 1, benefactor: 1, poisoner: 1, concentrated: 1 },
+      pickpocket: { lightFingers: 1, nightThief: 1, cutpurse: 1, misdirection: 1, extraPockets: 1 },
+      oneHanded: { armsman: 3 },
+    },
+    route: 'puppeteer-path', gear: 'Bound Bow, enchanted robes, Shrouded Hand Wraps, Sanguine Rose and the Wabbajack.',
+    stages: [
+      { name: 'Sneak archer', levels: '1–20', plan: 'Wear light armor with no perks in it. Overdraw, Eagle Eye, one point of Stealth, Backstab and Deadly Aim, then Illusion up to Quiet Casting. A few Alchemy perks; sell every potion.' },
+      { name: 'Puppeteer', levels: '20–35', plan: 'Mystic Binding and Soul Stealer for the Bound Bow. Take Mage Armor and Magic Resistance, then drop the light armor for robes. Illusion up to Rage. Let staves handle the summons.' },
+      { name: 'Assassin', levels: '35+', plan: "Assassin's Blade and Armsman for dagger kills, Master of the Mind so Illusion works on undead and automatons, and a handful of Pickpocket perks." },
+    ],
   },
 ]
 

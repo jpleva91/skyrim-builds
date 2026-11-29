@@ -122,6 +122,7 @@ export function BuildsTab({ onOpen }: { onOpen: () => void }) {
                     <dt>Route</dt><dd className="text-foreground/90">{ROUTE_BY_ID[p.route].name}</dd>
                     <dt>Gear</dt><dd className="text-foreground/90">{p.gear}</dd>
                   </dl>
+                  {p.stages && <p className="text-muted-foreground text-xs">Levelling plan: {p.stages.map((st) => `${st.name} (${st.levels})`).join(' → ')}. Details in the guide.</p>}
                 </CardContent>
                 <CardFooter className="mt-auto gap-2">
                   <Button size="sm" className="flex-1" variant={build.preset === p.id && build.id === b.id ? 'secondary' : 'default'} onClick={() => open({ ...b })}>

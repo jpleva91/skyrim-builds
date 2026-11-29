@@ -1,7 +1,7 @@
 # Skyrim Build Planner
 
 Plan a Skyrim Special Edition character: all 18 vanilla perk trees as constellations, a level and attribute
-simulator, named saved builds (kept in the browser, shareable by link), 12 premade builds and 9 quest orders.
+simulator, named saved builds (kept in the browser, shareable by link), 13 premade builds and 10 quest orders.
 
 Live: https://jpleva91.github.io/skyrim-builds/
 

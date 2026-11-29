@@ -115,7 +115,7 @@ describe('analysis', () => {
     const titles = PRESET_BUILDS.map((b) => analyze(b).title)
     expect(titles).toEqual([
       'Stealth Archer', 'Sword & Board', 'Berserker', 'Destruction Mage', 'Necromancer', 'Nightblade',
-      'Spellsword', 'Dual Wielder', 'Crafter', 'Thief', 'Paladin', 'Brawler',
+      'Spellsword', 'Dual Wielder', 'Crafter', 'Thief', 'Paladin', 'Brawler', 'Nightblade',
     ])
     for (const b of PRESET_BUILDS) expect(analyze(b).suggestions.filter((s) => s.kind === 'conflict'), b.name).toEqual([])
   })

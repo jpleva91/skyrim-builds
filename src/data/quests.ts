@@ -158,6 +158,10 @@ export const ROUTES: QuestRoute[] = [
     id: 'solstheim', name: 'Road to Solstheim', summary: 'Enough of the main quest to open Solstheim, then the whole Dragonborn arc.',
     steps: [...OPENING, 'way-of-the-voice', 'horn-of-jurgen', 'dragonborn', 'temple-of-miraak', 'fate-of-the-skaal', 'gardener-of-men', 'summit-of-apocrypha'],
   },
+  {
+    id: 'puppeteer-path', name: "The Puppeteer's Path", summary: 'Thieves, assassins and the College for spells, collecting every useful staff on the way.',
+    steps: ['unbound', 'guardian-stones', 'before-the-storm', 'bleak-falls-barrow', 'dragon-rising', '!Carriage to Riften; sell potions as you go', 'chance-arrangement', 'loud-and-clear', 'book-of-love', 'innocence-lost', 'with-friends-like-these', 'sanctuary', '!Take the Shrouded Hand Wraps (clothing, doubles dagger sneak attacks)', 'first-lessons', '!Buy Bound Bow, Muffle, Frenzy and the flesh spells at the College', 'under-saarthal', 'mind-of-madness', 'black-star', 'night-to-remember', 'waking-nightmare', 'lord-stone', 'pieces-of-the-past', 'staff-of-magnus', 'eye-of-magnus', 'hail-sithis'],
+  },
 ]
 
 export const ROUTE_BY_ID: Record<string, QuestRoute> = Object.fromEntries(ROUTES.map((r) => [r.id, r]))
