@@ -170,22 +170,21 @@ export const PRESETS: Preset[] = [
   {
     id: 'puppeteer', name: 'Puppeteer', tagline: 'Pull the strings, then loose the arrow.', archetype: 'hybrid', race: 'dunmer',
     description: 'An unarmored illusionist thief: Frenzy and Fear set the room against itself, a Bound Bow finishes it from the dark, and staves do the summoning so the perks can go elsewhere. Alchemy pays for everything.',
-    focus: ['illusion', 'archery', 'sneak', 'alteration', 'alchemy', 'conjuration'], attributes: { health: 2, magicka: 2, stamina: 1 },
+    focus: ['illusion', 'archery', 'sneak', 'alchemy', 'alteration', 'conjuration'], attributes: { health: 2, magicka: 2, stamina: 1 },
     perks: {
       archery: { overdraw: 5, eagleEye: 1, powerShot: 1, quickShot: 1 },
       sneak: { stealth: 1, backstab: 1, deadlyAim: 1, assassin: 1 },
       illusion: { novice: 1, animage: 1, kindred: 1, quiet: 1, dual: 1, apprentice: 1, adept: 1, expert: 1, hypnotic: 1, terror: 1, rage: 1, masterMind: 1 },
       conjuration: { novice: 1, mysticBinding: 1, soulStealer: 1, apprentice: 1, adept: 1 },
       alteration: { novice: 1, apprentice: 1, mageArmor: 3, magicResist: 3 },
-      alchemy: { alchemist: 3, physician: 1, benefactor: 1, poisoner: 1, concentrated: 1 },
-      pickpocket: { lightFingers: 1, nightThief: 1, extraPockets: 1 },
+      alchemy: { alchemist: 5, physician: 1, benefactor: 1, poisoner: 1, concentrated: 1, greenThumb: 1 },
       oneHanded: { armsman: 5 },
     },
     route: 'puppeteer-path', gear: 'Bound Bow, enchanted robes, Shrouded Hand Wraps, Sanguine Rose and the Wabbajack.',
     stages: [
       { name: 'Sneak archer', levels: '1–20', plan: 'Wear light armor with no perks in it. Overdraw, Eagle Eye, one point of Stealth, Backstab and Deadly Aim, then Illusion up to Quiet Casting. A few Alchemy perks; sell every potion.' },
       { name: 'Puppeteer', levels: '20–35', plan: 'Mystic Binding and Soul Stealer for the Bound Bow. Take Mage Armor and Magic Resistance, then drop the light armor for robes. Illusion up to Rage. Let staves handle the summons.' },
-      { name: 'Assassin', levels: '35+', plan: "Assassin's Blade and all five ranks of Armsman for dagger kills (skip the sword, axe and mace perks: none apply to daggers), Master of the Mind so Illusion works on undead and automatons, and Extra Pockets for carry weight. No Lockpicking perks needed." },
+      { name: 'Assassin', levels: '35+', plan: "Assassin's Blade and all five ranks of Armsman for dagger kills (skip the sword, axe and mace perks: none apply to daggers), Master of the Mind so Illusion works on undead and automatons, then finish Alchemist and take Green Thumb so every potion and poison hits harder. No Pickpocket or Lockpicking perks needed; a backpack or the Steed Stone covers carry weight." },
     ],
   },
 ]
